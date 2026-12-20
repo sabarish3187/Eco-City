@@ -1,6 +1,7 @@
 const BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api';
+export const API_ORIGIN=BASE.replace(/\/api\/?$/,'');
 export type User = {id:number;name:string;email:string;role:'CITIZEN'|'AUTHORITY'|'TEAM'};
-export type Report = {id:number;description:string;latitude:number;longitude:number;status:string;severity:string;priorityScore:number;priorityLevel:string;imageUrl:string;createdAt:string;reporterName:string};
+export type Report = {id:number;description:string;latitude:number;longitude:number;status:string;severity:string;priorityScore:number;priorityLevel:string;imagePath:string|null;createdAt:string;reporter?:{id:number;name:string}};
 export function token(){return localStorage.getItem('eq_token');}
 async function request<T>(path:string, init:RequestInit={}):Promise<T>{
  const headers = new Headers(init.headers);
