@@ -1,0 +1,1 @@
+package com.ecoquestra.repository; import com.ecoquestra.entity.CleanupTask; import org.springframework.data.jpa.repository.JpaRepository; public interface TaskRepository extends JpaRepository<CleanupTask,Long>{}

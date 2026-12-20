@@ -1,0 +1,1 @@
+package com.ecoquestra.dto; public class AuthDtos { public record Register(String name,String email,String password){} public record Login(String email,String password){} public record UserView(Long id,String name,String email,String role){} public record AuthResponse(String token,UserView user){} }

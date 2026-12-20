@@ -1,0 +1,3 @@
+package com.ecoquestra.controller;
+import com.ecoquestra.repository.ReportRepository;import com.ecoquestra.service.AiClient;import org.springframework.web.bind.annotation.*;import java.util.Map;
+@RestController @RequestMapping("/api/ai")public class AiController{private final ReportRepository reports;private final AiClient ai;public AiController(ReportRepository r,AiClient a){reports=r;ai=a;}@GetMapping("/analyze")public Map analyze(@RequestParam Long reportId){var r=reports.findById(reportId).orElseThrow();return ai.analyze(r.imagePath);}}
